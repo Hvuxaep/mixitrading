@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<title>MixiSignal — Giao Dịch Crypto &amp; Vàng Bạc</title>
+<style>
+:root {
+  --blue:       #E03030;
+  --blue-light: #FF6060;
+  --blue-dim:   #8B0A0A;
+  --blue-dark:  #4A0808;
+  --black:      #0A0505;
+  --surface:    #120808;
+  --surface2:   #1A0C0C;
+  --surface3:   #221010;
+  --border:     rgba(220,40,40,0.22);
+  --text:       #F5E8E8;
+  --muted:      #7A5050;
+  --white:      #FFF5F5;
+  --green:      #22D48A;
+  --red:        #E84060;
+  --font-display: 'Be Vietnam Pro', 'Montserrat', system-ui, sans-serif;
+  --font-body:    'Inter', 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9999; opacity: 0.5;
+}
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 60px;
+  background: rgba(10,5,5,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(220,40,40,0.1);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 26px; font-weight: 900;
+  color: var(--blue-light);
+  letter-spacing: 2px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.nav-logo span { color: var(--white); }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  color: var(--muted); text-decoration: none;
+  font-size: 13px; font-weight: 600; letter-spacing: 1px;
+  text-transform: uppercase; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--blue-light); }
+.nav-cta {
+  background: var(--blue); color: var(--black);
+  padding: 10px 22px;
+  font-size: 13px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+}
+.nav-cta:hover { background: var(--blue-light); transform: translateY(-1px); }
+
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px 60px 80px;
+  position: relative; overflow: hidden;
+}
+.hero-grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(220,40,40,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220,40,40,0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+}
+.hero-glow {
+  position: absolute; top: -250px; right: -150px;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(220,40,40,0.13) 0%, transparent 65%);
+  animation: pulse 7s ease-in-out infinite;
+}
+.hero-glow2 {
+  position: absolute; bottom: -300px; left: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(255,100,100,0.06) 0%, transparent 65%);
+  animation: pulse 9s ease-in-out infinite reverse;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.12); opacity: 0.65; }
+}
+.hero-content { position: relative; z-index: 1; max-width: 680px; }
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px; color: var(--blue);
+  letter-spacing: 3px; text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before {
+  content: ''; display: block;
+  width: 28px; height: 1px; background: var(--blue);
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 7.5vw, 104px);
+  font-weight: 900;
+  line-height: 0.94;
+  color: var(--white);
+  margin-bottom: 28px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.hero-title .accent { color: var(--blue-light); }
+.hero-title .line2 {
+  display: block;
+  -webkit-text-stroke: 1.5px rgba(91,184,245,0.45);
+  color: transparent;
+}
+.hero-sub {
+  font-size: 17px; color: var(--muted);
+  max-width: 500px; line-height: 1.75; margin-bottom: 48px;
+}
+.hero-sub strong { color: var(--text); font-weight: 600; }
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue), var(--blue-dim));
+  color: var(--white);
+  padding: 15px 34px; border: none; cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 14px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  transition: filter 0.2s, transform 0.2s;
+  display: inline-block;
+}
+.btn-primary:hover { filter: brightness(1.2); transform: translateY(-2px); }
+
+.btn-outline {
+  border: 1px solid var(--border); color: var(--text);
+  padding: 15px 34px; cursor: pointer; background: transparent;
+  font-family: var(--font-body);
+  font-size: 14px; font-weight: 500; letter-spacing: 1px;
+  text-transform: uppercase; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-outline:hover { border-color: var(--blue); color: var(--blue-light); }
+
+.hero-stats {
+  position: absolute; right: 60px; top: 50%;
+  transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 20px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 22px 26px; text-align: center;
+  position: relative; overflow: hidden;
+  min-width: 150px;
+}
+.stat-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blue), transparent);
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 44px; font-weight: 900;
+  color: var(--blue-light); line-height: 1;
+}
+.stat-num.green { color: var(--green); }
+.stat-label {
+  font-size: 10px; color: var(--muted);
+  letter-spacing: 1.5px; text-transform: uppercase; margin-top: 5px;
+  font-family: var(--font-mono);
+}
+
+.ticker-wrap {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 0; overflow: hidden; white-space: nowrap;
+}
+.ticker-inner {
+  display: inline-flex; gap: 56px;
+  animation: ticker 28s linear infinite;
+}
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.ticker-item {
+  font-family: var(--font-mono);
+  font-size: 13px; color: var(--muted);
+  display: flex; align-items: center; gap: 8px;
+}
+.ticker-item .sym { color: var(--blue-light); font-weight: 700; }
+.ticker-item .up  { color: var(--green); }
+.ticker-item .dn  { color: var(--red); }
+
+section { padding: 96px 60px; }
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px; color: var(--blue);
+  letter-spacing: 3px; text-transform: uppercase;
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+  max-width: 200px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  letter-spacing: 0.5px;
+}
+.section-sub {
+  color: var(--muted); max-width: 560px;
+  font-size: 16px; line-height: 1.7; margin-bottom: 56px;
+}
+
+#markets { background: var(--surface); }
+.markets-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 56px; }
+.market-block {
+  background: var(--surface2); padding: 44px 38px;
+  position: relative; overflow: hidden; transition: background 0.3s;
+}
+.market-block:hover { background: var(--surface3); }
+.market-block::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--blue-dark), var(--blue), var(--blue-dark));
+  transform: scaleX(0); transition: transform 0.4s; transform-origin: left;
+}
+.market-block:hover::after { transform: scaleX(1); }
+.market-icon { font-size: 48px; margin-bottom: 22px; display: block; }
+.market-title {
+  font-family: var(--font-display);
+  font-size: 32px; font-weight: 900;
+  color: var(--blue-light);
+  margin-bottom: 12px; letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.market-desc { color: var(--muted); line-height: 1.7; font-size: 15px; }
+.market-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.tag {
+  border: 1px solid var(--border);
+  padding: 4px 12px; font-size: 11px;
+  color: var(--muted); letter-spacing: 1px;
+  text-transform: uppercase; font-family: var(--font-mono);
+}
+.tag.blue { border-color: var(--blue-dim); color: var(--blue-light); }
+
+#services { background: var(--black); }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.service-card {
+  background: var(--surface);
+  border: 1px solid var(--border); padding: 38px 30px;
+  position: relative; transition: transform 0.3s, border-color 0.3s;
+}
+.service-card:hover { transform: translateY(-6px); border-color: var(--blue); }
+.service-num {
+  font-family: var(--font-display);
+  font-size: 68px; font-weight: 900;
+  color: rgba(220,40,40,0.07);
+  position: absolute; top: 14px; right: 22px; line-height: 1;
+}
+.service-icon {
+  width: 46px; height: 46px;
+  background: rgba(220,40,40,0.1);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 22px;
+}
+.service-title {
+  font-family: var(--font-display);
+  font-size: 24px; font-weight: 900;
+  color: var(--white); letter-spacing: 0.5px;
+  text-transform: uppercase; margin-bottom: 11px;
+}
+.service-desc { color: var(--muted); font-size: 14px; line-height: 1.7; }
+.service-features { list-style: none; margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+.service-features li {
+  font-size: 13px; color: var(--muted);
+  display: flex; align-items: center; gap: 8px;
+}
+.service-features li::before { content: '✔'; color: var(--blue); font-size: 15px; }
+
+#performance { background: var(--surface); }
+.chart-container { display: grid; grid-template-columns: 1fr 320px; gap: 36px; align-items: start; }
+.chart-wrap {
+  background: var(--surface2);
+  border: 1px solid var(--border); padding: 30px;
+}
+.chart-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px;
+}
+.chart-title {
+  font-family: var(--font-display);
+  font-size: 20px; font-weight: 900;
+  color: var(--white); letter-spacing: 0.5px; text-transform: uppercase;
+}
+.chart-year {
+  font-family: var(--font-mono);
+  font-size: 11px; color: var(--blue);
+  border: 1px solid var(--border); padding: 4px 10px;
+}
+canvas#perfChart { width: 100% !important; }
+.perf-stats { display: flex; flex-direction: column; gap: 14px; }
+.perf-card {
+  background: var(--surface2); border: 1px solid var(--border); padding: 22px;
+}
+.perf-card-label {
+  font-family: var(--font-mono);
+  font-size: 10px; color: var(--muted);
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 7px;
+}
+.perf-card-value {
+  font-family: var(--font-display);
+  font-size: 40px; font-weight: 900; line-height: 1;
+}
+.perf-card-value.blue  { color: var(--blue-light); }
+.perf-card-value.green { color: var(--green); }
+.perf-card-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+.monthly-grid {
+  display: grid; grid-template-columns: repeat(6, 1fr);
+  gap: 6px; margin-top: 26px;
+}
+.month-bar { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.month-bar-fill { width: 100%; border-radius: 2px; transition: opacity 0.2s; min-height: 4px; }
+.month-bar-fill.win  { background: var(--green); }
+.month-bar-fill.loss { background: var(--red); }
+.month-bar-label {
+  font-family: var(--font-mono); font-size: 9px;
+  color: var(--muted); text-transform: uppercase;
+}
+.month-bar-pct { font-size: 10px; font-weight: 700; }
+.month-bar-pct.win  { color: var(--green); }
+.month-bar-pct.loss { color: var(--red); }
+
+#why { background: var(--black); }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 44px; }
+.why-item {
+  padding: 38px; background: var(--surface);
+  border-left: 3px solid transparent;
+  transition: border-color 0.3s, background 0.3s;
+}
+.why-item:hover { border-left-color: var(--blue); background: var(--surface2); }
+.why-item-num {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--blue-dim); letter-spacing: 2px; margin-bottom: 11px;
+}
+.why-item-title {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 900;
+  color: var(--white); letter-spacing: 0.5px;
+  text-transform: uppercase; margin-bottom: 9px;
+}
+.why-item-desc { color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+/* ── JOIN CTA ── */
+#join {
+  background: var(--surface); padding: 96px 60px;
+  position: relative; overflow: hidden; text-align: center;
+}
+.cta-glow {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px; height: 400px;
+  background: radial-gradient(ellipse, rgba(220,40,40,0.09) 0%, transparent 65%);
+  pointer-events: none;
+}
+.cta-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(220,40,40,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220,40,40,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.cta-title {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6vw, 82px);
+  font-weight: 900; line-height: 1;
+  color: var(--white); position: relative; z-index: 1;
+  text-transform: uppercase; margin-bottom: 18px; letter-spacing: 1px;
+}
+.cta-title .blue { color: var(--blue-light); }
+.cta-sub {
+  color: var(--muted); font-size: 17px;
+  max-width: 500px; margin: 0 auto 44px;
+  position: relative; z-index: 1; line-height: 1.7;
+}
+.cta-buttons {
+  display: flex; gap: 14px; justify-content: center;
+  flex-wrap: wrap; position: relative; z-index: 1;
+}
+.btn-tele {
+  background: #229ED9; color: #fff;
+  padding: 15px 34px; border: none; cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 14px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 9px;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  transition: filter 0.2s, transform 0.2s;
+}
+.btn-tele:hover { filter: brightness(1.18); transform: translateY(-2px); }
+
+.channels-row {
+  display: flex; justify-content: center; gap: 20px;
+  flex-wrap: wrap; margin-top: 44px; position: relative; z-index: 1;
+}
+.channel-badge {
+  background: var(--surface3); border: 1px solid var(--border);
+  padding: 15px 22px;
+  display: flex; align-items: center; gap: 11px;
+  text-decoration: none; min-width: 190px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.channel-badge:hover { border-color: var(--blue); transform: translateY(-3px); }
+.channel-badge-icon { font-size: 26px; }
+.channel-badge-info { text-align: left; }
+.channel-badge-name {
+  font-weight: 700; color: var(--white); font-size: 14px; display: block;
+}
+.channel-badge-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ── CONTACT ── */
+#contact { background: var(--black); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.contact-info { display: flex; flex-direction: column; gap: 20px; margin-top: 38px; }
+.contact-item {
+  display: flex; align-items: flex-start; gap: 15px;
+  padding: 18px; border: 1px solid var(--border); transition: border-color 0.2s;
+}
+.contact-item:hover { border-color: var(--blue); }
+.contact-item-icon {
+  width: 42px; height: 42px; flex-shrink: 0;
+  background: rgba(91,184,245,0.08);
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+}
+.contact-item-label {
+  font-size: 11px; color: var(--muted);
+  letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px;
+  font-family: var(--font-mono);
+}
+.contact-item-value { font-size: 15px; color: var(--white); font-weight: 600; }
+.contact-form { margin-top: 38px; display: flex; flex-direction: column; gap: 15px; }
+.form-group { display: flex; flex-direction: column; gap: 7px; }
+.form-label {
+  font-size: 11px; color: var(--muted);
+  letter-spacing: 1.5px; text-transform: uppercase;
+  font-family: var(--font-mono);
+}
+.form-input, .form-textarea, .form-select {
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); padding: 13px 16px;
+  font-family: var(--font-body); font-size: 15px;
+  outline: none; transition: border-color 0.2s;
+  resize: vertical; appearance: none; -webkit-appearance: none;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--blue); }
+.form-input::placeholder, .form-textarea::placeholder { color: var(--muted); }
+.form-textarea { min-height: 115px; }
+.form-select { cursor: pointer; }
+.form-select option { background: var(--surface2); }
+
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 36px 60px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 18px;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 900;
+  color: var(--blue-light); letter-spacing: 2px; text-transform: uppercase;
+}
+.footer-logo span { color: var(--muted); }
+.footer-note { font-size: 12px; color: var(--muted); max-width: 400px; line-height: 1.6; }
+.footer-links { display: flex; gap: 22px; }
+.footer-links a {
+  font-size: 12px; color: var(--muted);
+  text-decoration: none; transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--blue-light); }
+
+.fade-up {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 1100px) {
+  .hero-stats { position: static; transform: none; flex-direction: row; margin-top: 48px; }
+  #hero { flex-direction: column; }
+  .chart-container { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  nav { padding: 14px 20px; }
+  .nav-links { display: none; }
+  section { padding: 64px 20px; }
+  #hero { padding: 96px 20px 56px; }
+  .hero-stats { flex-wrap: wrap; }
+  .markets-grid, .services-grid, .why-grid, .contact-grid { grid-template-columns: 1fr; }
+  footer { padding: 28px 20px; text-align: center; flex-direction: column; }
+  .hero-title { font-size: clamp(44px, 10vw, 72px); }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Mixi<span>Signal</span></a>
+  <ul class="nav-links">
+    <li><a href="#markets">Thị Trường</a></li>
+    <li><a href="#services">Dịch Vụ</a></li>
+    <li><a href="#performance">Hiệu Suất</a></li>
+    <li><a href="#contact">Liên Hệ</a></li>
+  </ul>
+  <a href="#join" class="nav-cta">Tham Gia Ngay</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-content fade-up">
+      <div class="hero-eyebrow">MixiSignal Trading — 2025</div>
+      <h1 class="hero-title">
+        Trade Thông Minh<br>
+        <span class="accent">Sinh Lời</span>
+
+        <span class="line2">Bền Vững</span>
+      </h1>
+      <p class="hero-sub">
+        Tham gia cộng đồng trader chuyên nghiệp với <strong>tỉ lệ thắng 70%</strong>.
+        Giao dịch Crypto, Vàng &amp; Bạc theo tín hiệu bot thông minh — không cần kinh nghiệm.
+      </p>
+      <div class="hero-actions">
+        <a href="#join" class="btn-primary">Tham Gia Ngay</a>
+        <a href="#performance" class="btn-outline">&#128202; Xem Hiệu Suất</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card fade-up">
+        <div class="stat-num green">70%</div>
+        <div class="stat-label">Tỉ Lệ Thắng</div>
+      </div>
+      <div class="stat-card fade-up">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Thành Viên</div>
+      </div>
+      <div class="stat-card fade-up">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Bot Hoạt Động</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="tickerInner">
+    <span class="ticker-item"><span class="sym">Đang tải giá...</span></span>
+  </div>
+</div>
+
+<section id="markets">
+  <div class="section-label">Giá Thị Trường Thực Tế — Binance</div>
+  <h2 class="section-title fade-up">Crypto &amp; <span style="color:var(--blue-light)">Vàng</span></h2>
+  <p class="section-sub fade-up">Giá cập nhật trực tiếp từ Binance mỗi 3 giây. Chuyên giao dịch các thị trường có thanh khoản cao nhất thế giới.</p>
+
+  <div id="price-grid" style="
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:48px;
+  "></div>
+
+  <div class="markets-grid">
+    <div class="market-block fade-up">
+      <span class="market-icon">&#8383;</span>
+      <div class="market-title">Tiền Điện Tử</div>
+      <p class="market-desc">
+        Giao dịch Bitcoin, Ethereum, Altcoin và các cặp USDT với đòn bẩy linh hoạt. Thị trường mở 24/7, thanh khoản cực cao, cơ hội lợi nhuận mọi thời điểm — dù thị trường tăng hay giảm.
+      </p>
+      <div class="market-tags">
+        <span class="tag blue">BTC</span>
+        <span class="tag blue">ETH</span>
+        <span class="tag blue">SOL</span>
+        <span class="tag blue">BNB</span>
+        <span class="tag">Futures</span>
+        <span class="tag">Spot</span>
+      </div>
+    </div>
+    <div class="market-block fade-up">
+      <span class="market-icon">&#127945;</span>
+      <div class="market-title">Vàng &amp; Bạc</div>
+      <p class="market-desc">
+        Giao dịch XAU/USD (Vàng) và XAG/USD (Bạc) — hai tài sản trú ẩn an toàn hàng đầu thế giới. Ổn định hơn crypto, phù hợp quản lý rủi ro danh mục và sinh lời đều đặn dài hạn.
+      </p>
+      <div class="market-tags">
+        <span class="tag blue">XAU/USD</span>
+        <span class="tag blue">XAG/USD</span>
+        <span class="tag">Hedging</span>
+        <span class="tag">CFD</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.price-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 20px 22px 16px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.price-card:hover { border-color: var(--blue-light); transform: translateY(-3px); }
+.price-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, transparent, var(--blue), transparent);
+}
+.price-card-top {
+  display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;
+}
+.price-card-sym {
+  font-family: var(--font-body);
+  font-size:13px; font-weight:800;
+  color:var(--blue-light); letter-spacing:1px;
+}
+.price-card-name {
+  font-size:11px; color:var(--muted); margin-top:2px;
+  font-weight:400;
+}
+.price-card-change {
+  font-size:12px; font-weight:700;
+  padding:3px 8px;
+  border-radius:2px;
+  font-family: var(--font-body);
+}
+.price-card-change.up  { background:rgba(34,212,138,0.15); color:#22D48A; }
+.price-card-change.dn  { background:rgba(232,64,96,0.15);  color:#E84060; }
+.price-card-price {
+  font-family: var(--font-body);
+  font-size:26px; font-weight:800;
+  color:var(--white); line-height:1;
+  margin-bottom:4px;
+  letter-spacing:-0.5px;
+}
+.price-card-vol {
+  font-size:11px; color:var(--muted); margin-bottom:10px;
+}
+.price-card canvas { width:100% !important; display:block; }
+.price-card-footer {
+  display:flex; justify-content:space-between;
+  margin-top:8px;
+}
+.price-card-stat { text-align:center; }
+.price-card-stat-label { font-size:9px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+.price-card-stat-val   { font-size:12px; font-weight:700; color:var(--text); margin-top:1px; }
+.price-dot {
+  display:inline-block; width:6px; height:6px; border-radius:50%;
+  background:var(--xanh-la,#22D48A);
+  margin-right:4px;
+  animation: blink 1.4s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+/* Responsive price grid */
+@media(max-width:900px){
+  #price-grid{ grid-template-columns:repeat(2,1fr)!important; }
+}
+@media(max-width:560px){
+  #price-grid{ grid-template-columns:1fr!important; }
+}
+</style>
+
+<script>
+(function() {
+  const COINS = [
+    { sym:'BTCUSDT',  label:'BTC/USDT',  name:'Bitcoin',  dec:0 },
+    { sym:'ETHUSDT',  label:'ETH/USDT',  name:'Ethereum', dec:1 },
+    { sym:'SOLUSDT',  label:'SOL/USDT',  name:'Solana',   dec:2 },
+    { sym:'BNBUSDT',  label:'BNB/USDT',  name:'BNB',      dec:2 },
+    { sym:'XRPUSDT',  label:'XRP/USDT',  name:'XRP',      dec:4 },
+    { sym:'XAUTUSDT', label:'XAU/USDT',  name:'Vàng (Binance)', dec:2 },
+  ];
+
+  const state = {};
+  COINS.forEach(c => { state[c.sym] = { price:0, open:0, high:0, low:0, vol:0, chg:0, hist:[] }; });
+
+  const grid = document.getElementById('price-grid');
+
+  function buildCards() {
+    grid.innerHTML = '';
+    COINS.forEach(coin => {
+      const card = document.createElement('div');
+      card.className = 'price-card fade-up';
+      card.id = 'card-' + coin.sym;
+      card.innerHTML = `
+        <div class="price-card-top">
+          <div>
+            <div class="price-card-sym"><span class="price-dot"></span>${coin.label}</div>
+            <div class="price-card-name">${coin.name}</div>
+          </div>
+          <div class="price-card-change" id="chg-${coin.sym}">—</div>
+        </div>
+        <div class="price-card-price" id="prc-${coin.sym}">—</div>
+        <div class="price-card-vol"   id="vol-${coin.sym}">KL 24h: —</div>
+        <canvas id="cvs-${coin.sym}" height="52"></canvas>
+        <div class="price-card-footer">
+          <div class="price-card-stat">
+            <div class="price-card-stat-label">Cao nhất 24h</div>
+            <div class="price-card-stat-val" id="hi-${coin.sym}">—</div>
+          </div>
+          <div class="price-card-stat">
+            <div class="price-card-stat-label">Thấp nhất 24h</div>
+            <div class="price-card-stat-val" id="lo-${coin.sym}">—</div>
+          </div>
+          <div class="price-card-stat">
+            <div class="price-card-stat-label">Nguồn</div>
+            <div class="price-card-stat-val" style="color:var(--blue-light)">Binance</div>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function fmt(n, dec) {
+    if (!n || n === 0) return '—';
+    return parseFloat(n).toLocaleString('vi-VN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+  function fmtVol(v) {
+    const n = parseFloat(v);
+    if (n >= 1e9) return (n/1e9).toFixed(2) + 'B';
+    if (n >= 1e6) return (n/1e6).toFixed(2) + 'M';
+    if (n >= 1e3) return (n/1e3).toFixed(1) + 'K';
+    return n.toFixed(0);
+  }
+
+  function drawSparkline(canvasId, data, isUp) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas || data.length < 2) return;
+    const ctx = canvas.getContext('2d');
+    const W = canvas.offsetWidth || 260;
+    const H = 52;
+    canvas.width  = W;
+    canvas.height = H;
+    ctx.clearRect(0, 0, W, H);
+
+    const min = Math.min(...data);
+    const max = Math.max(...data);
+    const range = max - min || 1;
+    const pad = 4;
+
+    const pts = data.map((v, i) => ({
+      x: pad + (i / (data.length - 1)) * (W - pad * 2),
+      y: H - pad - ((v - min) / range) * (H - pad * 2)
+    }));
+
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    if (isUp) {
+      grad.addColorStop(0, 'rgba(34,212,138,0.25)');
+      grad.addColorStop(1, 'rgba(34,212,138,0)');
+    } else {
+      grad.addColorStop(0, 'rgba(232,64,96,0.25)');
+      grad.addColorStop(1, 'rgba(232,64,96,0)');
+    }
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, H);
+    pts.forEach(p => ctx.lineTo(p.x, p.y));
+    ctx.lineTo(pts[pts.length-1].x, H);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    ctx.beginPath();
+    pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+    ctx.strokeStyle = isUp ? '#22D48A' : '#E84060';
+    ctx.lineWidth   = 1.5;
+    ctx.lineJoin    = 'round';
+    ctx.stroke();
+
+    const last = pts[pts.length - 1];
+    ctx.beginPath();
+    ctx.arc(last.x, last.y, 3, 0, Math.PI * 2);
+    ctx.fillStyle = isUp ? '#22D48A' : '#E84060';
+    ctx.fill();
+  }
+
+  function updateCard(coin, d) {
+    const chgEl = document.getElementById('chg-' + coin.sym);
+    const prcEl = document.getElementById('prc-' + coin.sym);
+    const volEl = document.getElementById('vol-' + coin.sym);
+    const hiEl  = document.getElementById('hi-'  + coin.sym);
+    const loEl  = document.getElementById('lo-'  + coin.sym);
+    if (!prcEl) return;
+
+    const isUp = d.chg >= 0;
+    prcEl.textContent = '$' + fmt(d.price, coin.dec);
+    chgEl.textContent = (isUp ? '▲ +' : '▼ ') + d.chg.toFixed(2) + '%';
+    chgEl.className   = 'price-card-change ' + (isUp ? 'up' : 'dn');
+    volEl.textContent = 'KL 24h: ' + fmtVol(d.vol) + ' USDT';
+    hiEl.textContent  = '$' + fmt(d.high, coin.dec);
+    loEl.textContent  = '$' + fmt(d.low,  coin.dec);
+    drawSparkline('cvs-' + coin.sym, d.hist, isUp);
+  }
+
+  function updateTicker() {
+    const inner = document.getElementById('tickerInner');
+    if (!inner) return;
+    let html = '';
+    COINS.forEach(c => {
+      const d = state[c.sym];
+      if (!d.price) return;
+      const isUp = d.chg >= 0;
+      const arr  = isUp ? '&#9650;' : '&#9660;';
+      const cls  = isUp ? 'up' : 'dn';
+      html += `<span class="ticker-item">
+        <span class="sym">${c.label}</span>
+        $${fmt(d.price, c.dec)}
+        <span class="${cls}">${arr} ${isUp?'+':''}${d.chg.toFixed(2)}%</span>
+      </span>`;
+    });
+    inner.innerHTML = html + html;
+  }
+
+  async function fetchAll() {
+    try {
+      const syms = COINS.map(c => '"' + c.sym + '"').join(',');
+      const res  = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbols=[' + syms + ']');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      data.forEach(d => {
+        const s = state[d.symbol];
+        if (!s) return;
+        s.price = parseFloat(d.lastPrice);
+        s.open  = parseFloat(d.openPrice);
+        s.high  = parseFloat(d.highPrice);
+        s.low   = parseFloat(d.lowPrice);
+        s.vol   = parseFloat(d.quoteVolume);
+        s.chg   = parseFloat(d.priceChangePercent);
+        s.hist.push(s.price);
+        if (s.hist.length > 40) s.hist.shift();
+      });
+
+      COINS.forEach(coin => updateCard(coin, state[coin.sym]));
+      updateTicker();
+    } catch(e) {
+      console.warn('Binance API error:', e);
+    }
+  }
+
+  async function fetchKlines(sym, dec) {
+    try {
+      const res  = await fetch(`https://api.binance.com/api/v3/klines?symbol=${sym}&interval=1h&limit=40`);
+      const data = await res.json();
+      state[sym].hist = data.map(k => parseFloat(k[4])); // close price
+    } catch(e) {}
+  }
+
+  // Khởi động
+  buildCards();
+  Promise.all(COINS.map(c => fetchKlines(c.sym, c.dec))).then(() => {
+    fetchAll();
+    setInterval(fetchAll, 3000); // cập nhật mỗi 3 giây
+  });
+
+  setTimeout(() => {
+    const obs2 = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('#price-grid .fade-up').forEach((el,i) => {
+      el.style.transitionDelay = i * 80 + 'ms';
+      obs2.observe(el);
+    });
+  }, 500);
+})();
+</script>
+
+<section id="services">
+  <div class="section-label">Dịch Vụ</div>
+  <h2 class="section-title fade-up">3 Cách <span style="color:var(--blue-light)">Kiếm Lợi Nhuận</span></h2>
+  <p class="section-sub fade-up">Lựa chọn hình thức phù hợp với bạn — từ chủ động theo lệnh đến hoàn toàn tự động.</p>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-num">01</div>
+      <div class="service-icon">&#128225;</div>
+      <div class="service-title">Theo Lệnh Nhóm</div>
+      <p class="service-desc">Nhận tín hiệu trade real-time trực tiếp vào Telegram. Phân tích kỹ thuật chi tiết, điểm vào/ra rõ ràng, quản lý vốn chuẩn.</p>
+      <ul class="service-features">
+        <li>Tín hiệu 3–8 lệnh/ngày</li>
+        <li>Entry, TP, SL cụ thể</li>
+        <li>Phân tích thị trường sáng &amp; tối</li>
+        <li>Review lệnh sau khi đóng</li>
+      </ul>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">02</div>
+      <div class="service-icon">&#129302;</div>
+      <div class="service-title">Bot Tự Động</div>
+      <p class="service-desc">Bot giao dịch tự động hoàn toàn, chạy 24/7, không cần theo dõi. Tích hợp trực tiếp vào sàn qua API. Bạn ngủ, bot vẫn làm việc.</p>
+      <ul class="service-features">
+        <li>Hoạt động 24/7 không nghỉ</li>
+        <li>Kết nối Binance, HiBT, OKX, VPBankS (sắp ra mắt)</li>
+        <li>Trailing stop-loss thông minh</li>
+        <li>Báo cáo lợi nhuận tự động</li>
+      </ul>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">03</div>
+      <div class="service-icon">&#128203;</div>
+      <div class="service-title">Copy Trade</div>
+      <p class="service-desc">Tự động sao chép 100% lệnh của trader master. Không cần kiến thức, không cần thời gian. Lợi nhuận được chia sẻ minh bạch theo kết quả thực tế.</p>
+      <ul class="service-features">
+        <li>Sao chép tức thì theo tỉ lệ vốn</li>
+        <li>Không phí khi không có lợi nhuận</li>
+        <li>Rút vốn linh hoạt mọi lúc</li>
+        <li>Dashboard theo dõi real-time</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="performance">
+  <div class="section-label">Hiệu Suất 2025</div>
+  <h2 class="section-title fade-up">Kết Quả <span style="color:var(--blue-light)">Thực Tế</span></h2>
+  <p class="section-sub fade-up">Dữ liệu minh bạch từ tháng 1 đến nay. Tỉ lệ thắng trung bình 70% được duy trì ổn định.</p>
+  <div class="chart-container">
+    <div class="chart-wrap fade-up">
+      <div class="chart-header">
+        <div class="chart-title">Tỉ Lệ Thắng Theo Thang — 2025</div>
+        <div class="chart-year">LIVE DATA 2025</div>
+      </div>
+      <canvas id="perfChart" height="280"></canvas>
+      <div class="monthly-grid" id="monthlyGrid"></div>
+    </div>
+    <div class="perf-stats">
+      <div class="perf-card fade-up">
+        <div class="perf-card-label">Tỉ Lệ Thắng TB</div>
+        <div class="perf-card-value blue">70%</div>
+        <div class="perf-card-sub">Trung bình 12 tháng 2025</div>
+      </div>
+      <div class="perf-card fade-up">
+        <div class="perf-card-label">Tổng Lệnh Đã Vào</div>
+        <div class="perf-card-value" style="color:var(--text)">1,240+</div>
+        <div class="perf-card-sub">Tính đến tháng 4/2025</div>
+      </div>
+      <div class="perf-card fade-up">
+        <div class="perf-card-label">ROI Tốt Nhất / Tháng</div>
+        <div class="perf-card-value green">+38%</div>
+        <div class="perf-card-sub">Tháng 1/2025 — BTC Rally</div>
+      </div>
+      <div class="perf-card fade-up">
+        <div class="perf-card-label">Max Drawdown</div>
+        <div class="perf-card-value" style="color:var(--red);font-size:30px">-8.2%</div>
+        <div class="perf-card-sub">Kiểm soát rủi ro nghiêm ngặt</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="section-label">Tại Sao Chọn Chúng Tôi</div>
+  <h2 class="section-title fade-up">Khác Biệt <span style="color:var(--blue-light)">Có Thể Đo Được</span></h2>
+  <div class="why-grid">
+    <div class="why-item fade-up">
+      <div class="why-item-num">01 —</div>
+      <div class="why-item-title">Minh Bạch 100%</div>
+      <p class="why-item-desc">Mọi lệnh được đăng công khai theo thời gian thực. Không cherry-pick, không chỉnh sửa lịch sử. Bạn thấy đúng những gì chúng tôi làm.</p>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-item-num">02 —</div>
+      <div class="why-item-title">Quản Lý Vốn Khoa Học</div>
+      <p class="why-item-desc">Mỗi lệnh rủi ro tối đa 1–2% vốn. Stop-loss bắt buộc. Không all-in, không bù lệnh. Bảo vệ vốn là ưu tiên số 1.</p>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-item-num">03 —</div>
+      <div class="why-item-title">Đa Chiến Lược</div>
+      <p class="why-item-desc">Kết hợp phân tích kỹ thuật, on-chain data và AI để nhận diện xu hướng chính xác. Hoạt động tốt cả thị trường tăng lẫn giảm.</p>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-item-num">04 —</div>
+      <div class="why-item-title">Hỗ Trợ Tận Tâm</div>
+      <p class="why-item-desc">Đội ngũ hỗ trợ trực tuyến từ 8:00–22:00 hàng ngày. Giải đáp thắc mắc, hướng dẫn setup và đồng hành trong suốt quá trình.</p>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="cta-grid"></div>
+  <div class="cta-glow"></div>
+  <div class="section-label" style="justify-content:center">Bắt Đầu Ngay Hôm Nay</div>
+  <h2 class="cta-title fade-up">Tham Gia <span class="blue">MixiSignal</span><br>Đừng Để Cơ Hội Trôi Qua</h2>
+  <p class="cta-sub fade-up">Hơn 500 trader đang kiếm lợi nhuận mỗi ngày cùng chúng tôi. Chọn kênh phù hợp và bắt đầu ngay hôm nay.</p>
+  <div class="cta-buttons fade-up">
+    <a href="https://t.me/@xuvh_top1" class="btn-tele">&#9992; Telegram Chính</a>
+    <a href="#contact" class="btn-outline">&#128222; Tư Vấn Trực Tiếp</a>
+  </div>
+  <div class="channels-row fade-up">
+    <a href="https://t.me/@xuvh_top1" class="channel-badge">
+      <span class="channel-badge-icon">&#128225;</span>
+      <div class="channel-badge-info">
+        <span class="channel-badge-name">Kênh Tín Hiệu</span>
+        <span class="channel-badge-desc">Lệnh real-time · Telegram</span>
+      </div>
+    </a>
+    <a href="https://t.me/@xuvh_top1" class="channel-badge">
+      <span class="channel-badge-icon">&#129302;</span>
+      <div class="channel-badge-info">
+        <span class="channel-badge-name">Bot Giao Dịch</span>
+        <span class="channel-badge-desc">Tự động · Hoạt động 24/7</span>
+      </div>
+    </a>
+    <a href="https://t.me/@xuvh_top1" class="channel-badge">
+      <span class="channel-badge-icon">&#128203;</span>
+      <div class="channel-badge-info">
+        <span class="channel-badge-name">Copy Trade</span>
+        <span class="channel-badge-desc">Sao chép lệnh · Tự động</span>
+      </div>
+    </a>
+    <a href="https://t.me/@xuvh_top1" class="channel-badge" style="border-color:var(--blue-dim)">
+      <span class="channel-badge-icon">&#128081;</span>
+      <div class="channel-badge-info">
+        <span class="channel-badge-name" style="color:var(--blue-light)">Nhóm VIP</span>
+        <span class="channel-badge-desc">Phân tích sâu · Ưu tiên</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label">Liên Hệ</div>
+  <h2 class="section-title fade-up">Chúng Tôi <span style="color:var(--blue-light)">Lắng Nghe</span></h2>
+  <div class="contact-grid">
+    <div>
+      <p class="section-sub" style="margin-bottom:0">Có thắc mắc về dịch vụ? Cần tư vấn chiến lược phù hợp với vốn và mục tiêu của bạn? Đội ngũ chúng tôi luôn sẵn sàng hỗ trợ.</p>
+      <div class="contact-info">
+        <div class="contact-item fade-up">
+          <div class="contact-item-icon">&#9992;</div>
+          <div>
+            <div class="contact-item-label">Telegram</div>
+            <div class="contact-item-value">@xuvh_top1</div>
+          </div>
+        </div>
+        <div class="contact-item fade-up">
+          <div class="contact-item-icon">&#128241;</div>
+          <div>
+            <div class="contact-item-label">Zalo / Điện Thoại</div>
+            <div class="contact-item-value">0843 631 668</div>
+          </div>
+        </div>
+        <div class="contact-item fade-up">
+          <div class="contact-item-icon">&#128231;</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">hvuxaep@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-item fade-up">
+          <div class="contact-item-icon">&#128336;</div>
+          <div>
+            <div class="contact-item-label">Giờ Hỗ Trợ</div>
+            <div class="contact-item-value">8:00 – 22:00 cuối tuần</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="contact-form fade-up">
+        <div style="font-family:var(--font-display);font-size:22px;font-weight:900;color:var(--white);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px">Gửi Tin Nhắn</div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:18px">Chúng tôi phản hồi trong vòng 30 phút</p>
+        <div class="form-group">
+          <label class="form-label">Họ &amp; Tên</label>
+          <input type="text" class="form-input" placeholder="Nguyễn Văn A">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Số Điện Thoại / Telegram</label>
+          <input type="text" class="form-input" placeholder="0901 234 567 hoặc @username">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Dịch Vụ Quan Tam</label>
+          <select class="form-input form-select">
+            <option value="">Chọn dịch vụ...</option>
+            <option>Theo Lệnh Nhóm</option>
+            <option>Bot Tự Động</option>
+            <option>Copy Trade</option>
+            <option>VIP Group</option>
+            <option>Tất Cả / Tư Vấn Thêm</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tin Nhắn (Tuỳ Chọn)</label>
+          <textarea class="form-textarea" placeholder="Vốn ban đầu, câu hỏi, yêu cầu đặc biệt..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;text-align:center;border:none;cursor:pointer"
+          onclick="alert('Cảm ơn! Chúng tôi sẽ liên hệ bạn sớm nhất.')">
+          Gửi Yêu Cầu Tư Vấn
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Mixi<span>Signal</span></div>
+  <p class="footer-note">
+    ⚠ Đầu tư tài chính luôn có rủi ro. Kết quả quá khứ không đảm bảo lợi nhuận tương lai. Chỉ đầu tư số tiền bạn có thể chấp nhận mất.
+  </p>
+  <div class="footer-links">
+    <a href="#markets">Thị Trường</a>
+    <a href="#services">Dịch Vụ</a>
+    <a href="#performance">Hiệu Suất</a>
+    <a href="#contact">Liên Hệ</a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+const months    = ['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12'];
+const winRates  = [78, 72, 68, 74, 0, 0, 0, 0, 0, 0, 0, 0];
+const rois      = [38, 22, 15, 28, 0, 0, 0, 0, 0, 0, 0, 0];
+const targetLine = new Array(12).fill(70);
+
+const ctx = document.getElementById('perfChart').getContext('2d');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: months,
+    datasets: [
+      {
+        label: 'Tỉ Lệ Thắng (%)',
+        data: winRates.map(v => v || null),
+        backgroundColor: winRates.map(v =>
+          v >= 70 ? 'rgba(34,212,138,0.7)' : v > 0 ? 'rgba(91,184,245,0.7)' : 'rgba(60,10,10,0.4)'
+        ),
+        borderColor: winRates.map(v =>
+          v >= 70 ? '#22D48A' : v > 0 ? '#E03030' : '#1a2535'
+        ),
+        borderWidth: 1, borderRadius: 3, yAxisID: 'y'
+      },
+      {
+        label: 'Mục Tiêu 70%',
+        data: targetLine, type: 'line',
+        borderColor: 'rgba(91,184,245,0.5)',
+        borderDash: [6,4], borderWidth: 1.5,
+        pointRadius: 0, fill: false, yAxisID: 'y'
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: {
+        labels: { color: '#7A5050', font: { family: 'Arial', size: 11 } }
+      },
+      tooltip: {
+        backgroundColor: '#1A0C0C',
+        borderColor: 'rgba(220,40,40,0.3)', borderWidth: 1,
+        titleColor: '#E03030', bodyColor: '#F5E8E8',
+        callbacks: {
+          label: c => c.dataset.label === 'Mục Tiêu 70%'
+            ? 'Mục tiêu: 70%'
+            : 'Tỉ lệ thắng: ' + c.parsed.y + '%'
+        }
+      }
+    },
+    scales: {
+      y: {
+        min: 40, max: 100,
+        grid: { color: 'rgba(255,255,255,0.04)' },
+        ticks: {
+          color: '#7A5050',
+          font: { family: 'Arial', size: 10 },
+          callback: v => v + '%'
+        }
+      },
+      x: {
+        grid: { display: false },
+        ticks: { color: '#7A5050', font: { family: 'Arial', size: 11 } }
+      }
+    }
+  }
+});
+
+const grid = document.getElementById('monthlyGrid');
+months.forEach((m, i) => {
+  const wr = winRates[i];
+  const active = wr > 0;
+  const win = wr >= 50;
+  const h = active ? Math.max(8, (wr / 100) * 60) : 4;
+  const div = document.createElement('div');
+  div.className = 'month-bar';
+  div.innerHTML =
+    '<div class="month-bar-pct ' + (active ? (win ? 'win' : 'loss') : '') + '">' + (active ? wr + '%' : '\u2014') + '</div>' +
+    '<div class="month-bar-fill ' + (active ? (win ? 'win' : 'loss') : '') + '" style="height:' + h + 'px;opacity:' + (active ? 1 : 0.2) + '"></div>' +
+    '<div class="month-bar-label">' + m + '</div>';
+  grid.appendChild(div);
+});
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach((el, i) => {
+  el.style.transitionDelay = (i % 4) * 75 + 'ms';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
